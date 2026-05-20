@@ -21,6 +21,7 @@ def run(
     include_classes: Optional[List[int]] = None,
     output_dir: Optional[str] = None,
     vis_dir: Optional[str] = None,
+    class_id_remap: Optional[dict] = None,
 ):
     # build the model from a config file and a checkpoint file
     model = init_detector(config, checkpoint, device=device)
@@ -56,6 +57,10 @@ def run(
                 h = y2 - y1
                 xc = x1 + w / 2
                 yc = y1 + h / 2
+
+                # Remap class_id if provided
+                if class_id_remap is not None and class_id in class_id_remap:
+                    class_id = class_id_remap[class_id]
 
                 if output_dir is not None:
                     f.write(
@@ -96,6 +101,10 @@ if __name__ == "__main__":
     )
     VIS_DIR: Optional[str] = "outputs/vis"  # "/home/laptq/Co-DETR/outputs/vis"
 
+    CLASS_ID_REMAP: Optional[dict] = {
+        # 0: 1
+    }
+
     run(
         config=CONFIG_PATH,
         checkpoint=CHECKPOINT_PATH,
@@ -105,4 +114,5 @@ if __name__ == "__main__":
         include_classes=INCLUDE_CLASSES,
         output_dir=OUTPUT_DIR,
         vis_dir=VIS_DIR,
+        class_id_remap=CLASS_ID_REMAP,
     )
