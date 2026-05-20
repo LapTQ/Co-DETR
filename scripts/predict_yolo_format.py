@@ -90,19 +90,19 @@ def run(
 
 
 if __name__ == "__main__":
-    IMG_DIR = "outputs/imgs"
-    CHECKPOINT_PATH = "co_dino_5scale_swin_large_16e_o365tococo.pth"
-    CONFIG_PATH = "projects/configs/co_dino/co_dino_5scale_swin_large_16e_o365tococo.py"
+    IMG_DIR = "/mnt/hdd10tb/Users/thuongnh/datasets/test_sat_personhand/images"
+    CHECKPOINT_PATH = "epoch_12.pth"
+    CONFIG_PATH = "scripts/co_dino_5scale_swin_large_1x_o365tococo_ceot.py"
     DEVICE = "cuda:5"
     CONF_THRESH = 0.2
-    INCLUDE_CLASSES: Optional[List[int]] = [0, 9]  # None means include all classes
+    INCLUDE_CLASSES: Optional[List[int]] = None  # None means include all classes
     OUTPUT_DIR: Optional[str] = (
         "outputs/labels"  # "/home/laptq/Co-DETR/outputs/predict"
     )
     VIS_DIR: Optional[str] = "outputs/vis"  # "/home/laptq/Co-DETR/outputs/vis"
 
     CLASS_ID_REMAP: Optional[dict] = {
-        # 0: 1
+        0: 1
     }
 
     run(
